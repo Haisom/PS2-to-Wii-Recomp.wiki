@@ -11,6 +11,8 @@ No title has passed the gameplay and hardware checks. The project has a native d
 | Native code loading | At a matched checkpoint the new placement reduced cumulative code bytes read by 84.5%. | No confirmed frame-rate improvement. |
 | Audio and controls | The development runner submitted audio blocks and detected synthetic presses and releases. | Frequent audio gaps. Physical controllers, aiming and sound fidelity are unverified. |
 
+[The latest diagnostic](https://github.com/Haisom/PS2-to-Wii-Recomp/wiki/Compatibility#expanded-profiling-during-the-opening) tracked 344 code blocks during the opening sequence. The last inspected frame still showed the opening card. The next rendering changes have passed synthetic checks and still need verification on the Wii target.
+
 ## What comes next
 
 Trace code reloads during the opening, check the rendered output and keep unsupported code paths explicit. A playable conversion requires a representative gameplay loop, native execution throughout, working controls and repeatable verification.

@@ -182,3 +182,13 @@ Twenty checkpoints from vertical blank 16 through 320 matched on dispatch count,
 All 16 archived source pictures matched byte for byte. Both runs recorded the scheduled pad transitions and passed the vector check. Their dispatch totals diverged at vertical blank 336. The last retained samples were at 359 and 356 respectively. This comparison establishes a reduction in code traffic at matching checkpoints. Both runs still had frequent audio underruns and neither demonstrated a sustained speed improvement or gameplay.
 
 The 256-block profiler reached capacity in both runs and recorded 31,103 nonzero pairs each. The placement scores cover only recorded accesses. The next build expands the diagnostic to 384 blocks and stores counts in rows. Re-encoding the run 44 pairs on the host reduced the pair data from 734,904 to 100,470 bytes and preserved every weight.
+
+### Expanded profiling during the opening
+
+Run 46 on 2026-12-18 used DOL SHA-256 `b95ba9f4a0dcad1efe2f8798566d997849fdbc33b30b776b5eb29a3ed32c28a0` and index `94e032f138e528c3904081499b460a9f5c60ae8798d676e2158bd693366640a3`. This development build kept 206 banks and 606 overlays. The isolated Wii-target run used `--reuse-from 304 --press 278 down 4 --press 298 cross 4 --picture-interval 33` for 1,650 seconds. The vector check passed. The last retained checkpoint reached vertical blank 375 and 372 copies without an explicit stop. Copy 366 still showed the opening publisher card.
+
+The 384-slot profiler recorded 344 distinct blocks and 53,230 nonzero pairs without truncation. The full linked sizes of the recorded blocks total 37,528,004 bytes. Different parts of the scene can use these blocks at different times. The 17 MiB reservation does not have to hold them all at once.
+
+Between guest vertical blanks 352 and 368 the runner loaded 2,374 blocks totaling 340,617,940 bytes. Disc reads rose from 343 to 365 without a short read. The audio queue submitted 294,400 stereo frames but also requested 56,227,584 frames of silence during underruns. The profiler, sampling interval and timer differ from run 45. Do not use these two runs as a speed comparison.
+
+A later build added page-based display reads and constant-color sprite fills. The host synthetic comparison matched the generic sprite path on a test memory layout. The strict build linked and the host verified all 606 overlay files and callable entries. DOL SHA-256 `7a047d78a1aa5a01b79b66551fae2f03cdc616e6871a2cd9ea4153aa85a7ea1f`, index `8aeacf510d69bd3172e5c13c65a95196b6d1aaa6b8d6c8452affa1fbfc315d7e`. Wii rendering and performance remain unverified for this change.

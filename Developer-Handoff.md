@@ -13,7 +13,9 @@ Build a reusable native PowerPC converter with optional title adapters. Only tra
 
 ## Resume here
 
-Use the [latest comparison](https://github.com/Haisom/PS2-to-Wii-Recomp/wiki/Compatibility#code-placement-during-the-opening) to reproduce the recorded placement. The 256-block trace reached capacity. Test the expanded profile after startup and record audio starvation separately from code loads.
+[Run 46](https://github.com/Haisom/PS2-to-Wii-Recomp/wiki/Compatibility#expanded-profiling-during-the-opening) recorded the opening without truncating the profile. Compare the later page-based renderer against the same input schedule and source pictures before changing placement. Check the 24-bit and 32-bit color paths and the timer separately. The last host check passed 61 Python tests, 12 C++ checks and the English catalog round trip on the development checkout.
+
+Then evaluate a layout using profiles from runs 28, 44 and 46. Keep the DOL and inputs fixed during the placement comparison. Compare loads at matching checkpoints, watch for early regressions, and look for an advance past the opening card. Audio underruns, physical controllers and gameplay remain unresolved.
 
 Run 40 produced a **readable memory-card prompt** in source copy 311. Run 39 had scrambled text. Preserve the guest byte order of shared GS memory, even when writing wide pixels and reading narrow texture indices. Preserve raw VIF payloads when forwarding graphics commands. See [compatibility evidence](https://github.com/Haisom/PS2-to-Wii-Recomp/wiki/Compatibility) for the tested build.
 
