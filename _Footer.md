@@ -1,0 +1,1 @@
+[Wiki home](https://github.com/Haisom/PS2-to-Wii-Recomp/wiki/Home) · [Current status](https://github.com/Haisom/PS2-to-Wii-Recomp/wiki/Current-Status) · [Roadmap](https://github.com/Haisom/PS2-to-Wii-Recomp/wiki/Roadmap) · [Glossary](https://github.com/Haisom/PS2-to-Wii-Recomp/wiki/Glossary) · [Issues](https://github.com/Haisom/PS2-to-Wii-Recomp/issues)
