@@ -11,9 +11,22 @@ Each numbered section has a [GitHub milestone](https://github.com/Haisom/PS2-to-
 | Contributor workflow and inputs | [0. Collaboration](https://github.com/Haisom/PS2-to-Wii-Recomp/milestone/1) · [1. Disc and executable intake](https://github.com/Haisom/PS2-to-Wii-Recomp/milestone/2) |
 | Translation and execution | [2. Native translation](https://github.com/Haisom/PS2-to-Wii-Recomp/milestone/3) · [3. Wii runtime and loading](https://github.com/Haisom/PS2-to-Wii-Recomp/milestone/4) |
 | Devices and gameplay | [4. Input profiles](https://github.com/Haisom/PS2-to-Wii-Recomp/milestone/5) · [5. First native conversion](https://github.com/Haisom/PS2-to-Wii-Recomp/milestone/6) |
-| Further work | [6. Performance and graphics](https://github.com/Haisom/PS2-to-Wii-Recomp/milestone/7) · [7. Localization](https://github.com/Haisom/PS2-to-Wii-Recomp/milestone/8) · [8. Broader compatibility](https://github.com/Haisom/PS2-to-Wii-Recomp/milestone/9) |
+| Performance across all stages | [6. Performance and graphics](https://github.com/Haisom/PS2-to-Wii-Recomp/milestone/7) |
+| Languages and compatibility | [7. Localization](https://github.com/Haisom/PS2-to-Wii-Recomp/milestone/8) · [8. Broader compatibility](https://github.com/Haisom/PS2-to-Wii-Recomp/milestone/9) |
 
 See [research credits](https://github.com/Haisom/PS2-to-Wii-Recomp/wiki/References#comparative-research) for the authors and sources behind the proposed work. Cite original authors and contributors when documenting a design and preserve upstream notices when adapting code.
+
+### Optimization from the first build
+
+Start measuring as soon as a stage runs. Track each improvement in the milestone that owns the code. Use [milestone 6](https://github.com/Haisom/PS2-to-Wii-Recomp/milestone/7) to verify how the changes work together during gameplay. Keep a reproducible baseline so a faster build can be checked against the same inputs.
+
+| Stage | What to measure first | What to try |
+| --- | --- | --- |
+| 0–1 · Tools and intake | Conversion time, peak host memory and bytes read | Stream large files. Reuse verified build products when their inputs, compiler and flags match. |
+| 2 · Native translation | PowerPC code size, frequently executed paths and dispatch count | Reduce repeated dispatches, share identical translated routines and tune compiler flags per file. |
+| 3 · Wii runtime | Peak memory, code reloads, drawing time, audio gaps and waits | Adjust code placement, reuse buffers, process display rows directly and test GX on the most expensive draws. |
+| 4–5 · Controls and gameplay | Input delay, frame times, loading stalls and audio synchronization | Tune scheduling and buffering while checking game speed, action timing and motion controls. |
+| 6–8 · Validation and expansion | Repeatability across scenes, revisions and hardware | Recheck improvements with optional features enabled and keep a verified baseline for each supported release. |
 
 ### When to add saves, mods, cheats and achievements
 
@@ -29,6 +42,7 @@ These features are planned. Keep the unmodified native game playable offline. Ea
 
 ## 0. Repository safety and collaboration — Partial
 
+- [ ] Run repeatable checks on GitHub using synthetic data. Compare generated code size, operation counts and output correctness. Report timing variation on shared runners separately from Wii performance.
 - [x] Keep user images, firmware, extracts, and generated game outputs outside the repository.
 - [x] Include project license, contribution rules, third-party notices, and ignore rules.
 - [x] Create the public GitHub repository.
@@ -49,6 +63,7 @@ These features are planned. Keep the unmodified native game playable offline. Ea
 
 ## 1. Disc and executable intake — Partial
 
+- [ ] Compare clean and incremental conversions of the same input. Change one module, header or build flag at a time and check that affected outputs are rebuilt. Track host conversion time separately from game loading time.
 - [x] Inspect selected raw-sector ISO-9660 images and resolve SYSTEM.CNF BOOT/BOOT2.
 - [x] Validate supported 32-bit little-endian PS2 ELF files.
 - [x] Inventory and extract common ELF, XFF, and IRX candidates with hashes.
@@ -62,6 +77,8 @@ These features are planned. Keep the unmodified native game playable offline. Ea
 
 ## 2. Native code translation — Partial
 
+- [ ] Keep C++ as the translation target. Compare GCC size optimization (`-Os`) with `-O2` or `-O3` on frequently executed routines. Measure linked bytes including long branches, execution time and numerical accuracy. See the [GCC contributors’ optimization guide](https://gcc.gnu.org/onlinedocs/gcc/Optimize-Options.html).
+- [ ] Compare observed vector entries with additional statically discovered paths. Verify each needed entry and its return or resume address. Share or load native code on demand when extra coverage crowds out runtime memory. Stop explicitly on unknown code.
 - [x] [Compile and run synthetic EE and IOP code on the host](https://github.com/Haisom/PS2-to-Wii-Recomp/actions/runs/50492229414) with both branch outcomes checked. Wii execution needs separate verification.
 - [x] Capture a missing VU1 program in a private Wii diagnostic, translate it in strict mode and verify the program table in a new PowerPC build.
 - [ ] Confirm execution of both newly translated vector paths on the Wii target and record the next verified scene or failure.
@@ -81,6 +98,10 @@ These features are planned. Keep the unmodified native game playable offline. Ea
 
 ## 3. Wii runtime and loading — Partial
 
+- [ ] Budget MEM1 and MEM2 separately. Track linked code and static data, peak heap and stack use, framebuffers, queues, and the largest live code block in each bank. Check allocation failures at startup and scene changes. A successful link alone cannot prove the game fits.
+- [ ] Compare [code placement](https://github.com/Haisom/PS2-to-Wii-Recomp/wiki/Compatibility#timing-native-code-loads) using matched execution checkpoints. Count reads, bytes, evictions, caller restores and wait time. Test cold and warm loads on the same storage device.
+- [ ] Compare row-by-row display output and texture address reuse against the reference renderer. Check clipping, blending, interlacing and overlapping reads and writes. Verify both source pixels and Wii framebuffer output.
+- [ ] Measure audio queue occupancy, gaps, dropped samples and delay together. Check synchronization during heavy drawing and loading before changing the buffer size.
 - [x] Build a diagnostic Wii PowerPC DOL with STRICT_AOT=1.
 - [x] Build a strict diagnostic from the ISO in one command in a fresh output directory, then run that specific executable and verify a native overlay return.
 - [x] Run the DOL as a Wii target; runner trace reached boot_complete.
@@ -131,6 +152,7 @@ These features are planned. Keep the unmodified native game playable offline. Ea
 
 ## 4. Wii devices — Prototype only
 
+- [ ] Measure the time from a button press or motion to the first corresponding visible response on hardware. Compare input profiles at the same game speed and check for missed, repeated or delayed actions.
 - [x] Compile per-title controller profiles, bind them to the boot argument and test mapping with synthetic readings.
 - [x] Check Nunchuk and Classic Controller button separation against installed Wii headers at compile time.
 - [ ] During hardware testing, compare [RiftWii’s controller and per-game settings](https://github.com/KakarottoCake/Riftwii). Verify profile selection, disconnect, reconnect and fallback controls with each supported device. Record which combinations work on hardware.
@@ -143,6 +165,7 @@ These features are planned. Keep the unmodified native game playable offline. Ea
 
 ## 5. First end-to-end native conversion — Not achieved
 
+- [ ] Define a repeatable route through a load, a demanding playable scene and a scene transition. Record the original release’s cadence and game speed where available. Check for slowdowns, skipped work, audio gaps and control lag along the same route.
 - [ ] Build a complete Wii PPC executable from an authorized user-supplied PS2 input.
 - [ ] Show all executed PS2 paths are translated native PPC with no interpreter/emulator fallback.
 - [ ] Run a representative gameplay loop as a Wii title.
@@ -168,15 +191,25 @@ Offer an optional **forwarder channel** for each recompiled game once its title 
 
 ## 6. Performance and graphics — Diagnostic measurements only
 
-- [ ] Measure a baseline for each end-to-end supported title.
-- [ ] Measure draw time, blending, framebuffer copies and readbacks on representative scenes. Compare repeated passes with candidate Wii GX implementations and check both image fidelity and frame times.
-- [ ] Profile the Wii build for feasible frame pacing or graphics improvements.
-- [ ] Measure each change and record compatibility effects.
+Use the measurements collected since the [first build](#optimization-from-the-first-build) to choose the most expensive remaining operation. The goal is accurate game speed and stable frame delivery at the original release’s intended cadence. Preserve any intentional differences between game updates and display refreshes.
+
+### How to verify an optimization
+
+1. Record the build, release, scene, input schedule, storage, test platform and diagnostic settings. Keep game-derived files and raw logs private. Compare one change at a time.
+2. Match the same scene and amount of work. Check input polls, game state, images and sound. Investigate every unexpected difference. If a build stops early, compare only the shared interval and report the stop separately.
+3. Repeat the route. Report median and slow frame times (95th and 99th percentiles), longest stall, missed frame deadlines, loading time and peak memory. Report sample counts. Compute frame percentiles only from individual frame times. Label multi-frame totals as interval measurements.
+4. Separate host benchmarks, Dolphin diagnostics and physical Wii results. Check the cost of tracing and captures. Repeat with diagnostics disabled on a real Wii before claiming a gameplay speedup.
+
+- [ ] Establish a per-title baseline and record acceptable limits for frame pacing, memory, audio and controls. Include a demanding scene and a sustained play session.
+- [ ] Compare selected GX rendering paths against the C++ reference. Include blending, depth tests, texture feedback, copies and readbacks in the total cost. Keep the accurate path for unsupported effects.
+- [ ] Verify optional graphical enhancements separately. Preserve the original presentation as a selectable baseline and document each trade-off.
+- [ ] Record reproducible gains and regressions in [Compatibility](https://github.com/Haisom/PS2-to-Wii-Recomp/wiki/Compatibility). Revert or isolate a change if it breaks accuracy or stability.
 
 The PS2 graphics chip’s quoted 48 GB/s combines framebuffer and texture traffic inside the chip. [Sony’s breakdown](https://lukasz.dk/files/PS2Optimisations.pdf#page=22) separates those paths. The [Wii memory map](https://wiibrew.org/wiki/Memory_map) distinguishes the embedded framebuffer from main memory. Dividing an internal graphics peak by a main-memory rate cannot predict the cost of a scene. The current software rasterizer also spends CPU time on individual pixels.
 
 ## 7. Converter localization — Main CLI available
 
+- [ ] Measure catalog load time and repeated lookups during conversion. Keep translation service access outside the Wii frame loop and verify offline behavior.
 - [x] Extract main CLI help, progress and status messages independently of game data.
 - [x] Build and validate a provider-neutral JSON catalog, including named formatting fields.
 - [x] Document optional flat JSON exchange with community translation services.
@@ -186,6 +219,7 @@ The PS2 graphics chip’s quoted 48 GB/s combines framebuffer and texture traffi
 
 ## 8. Broader compatibility — Long-term goal
 
+- [ ] Repeat the baseline on a different title and revision before generalizing a tuning choice. Measure the extra memory, I/O and latency of mods, cheats and achievements individually against a clean run.
 - [ ] Expand the shared core across varied executable and module layouts.
 - [ ] Exercise the experimental resident-only build and a disc with a second executable. Confirm program switches invalidate the preceding translation.
 - [ ] Confirm split-disc access across part boundaries on a Wii target and compare data with the authorized source.
