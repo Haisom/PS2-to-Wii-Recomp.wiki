@@ -15,6 +15,17 @@ Each numbered section has a [GitHub milestone](https://github.com/Haisom/PS2-to-
 
 See [research credits](https://github.com/Haisom/PS2-to-Wii-Recomp/wiki/References#comparative-research) for the authors and sources behind the proposed work. Cite original authors and contributors when documenting a design and preserve upstream notices when adapting code.
 
+### When to add saves, mods, cheats and achievements
+
+These features are planned. Keep the unmodified native game playable offline. Each row starts when its prerequisite works for the title being tested.
+
+| Start when | Next work | Why here |
+| --- | --- | --- |
+| The converter can identify the exact release | [Record identity and file layout](#game-identity) | Save importers, mods and cheat tables must select the right revision. |
+| The game can write and reload a fresh Wii save | [Import PS2 progress](#ps2-save-conversion) | A working save gives us a reference and a recovery path. |
+| Native gameplay, storage and the launch format are repeatable | [Verify full RiftWii mod compatibility](#riftwii-mod-compatibility) | Compare each pack against a clean launch with separate saves. |
+| Game state can be read consistently across loads and restarts | [Build complete cheat tables](#per-game-cheat-tables) and [test RetroAchievements](#retroachievements) | Both need reliable state locations. Test achievements without cheats. Neither feature has to wait for the other to be complete. |
+
 ## 0. Repository safety and collaboration — Partial
 
 - [x] Keep user images, firmware, extracts, and generated game outputs outside the repository.
@@ -42,6 +53,11 @@ See [research credits](https://github.com/Haisom/PS2-to-Wii-Recomp/wiki/Referenc
 - [x] Inventory and extract common ELF, XFF, and IRX candidates with hashes.
 - [ ] Cover proprietary, embedded, encrypted, and dynamically generated loaders.
 - [ ] Verify intake across multiple independent input sets.
+
+### Game identity
+
+- [ ] Record the source serial, region, revision and local fingerprint. Give each conversion a stable Wii identity. Track the converter build and active mod profile separately so updating the converter does not orphan saves.
+- [ ] Preserve a mapping from source files to converted resources. Identify which files can be replaced at launch and which changes require recompilation. Test two releases of a synthetic title and reject mismatched inputs.
 
 ## 2. Native code translation — Partial
 
@@ -108,6 +124,7 @@ See [research credits](https://github.com/Haisom/PS2-to-Wii-Recomp/wiki/Referenc
 - [ ] Exercise inter-chunk calls and verify suspended callers resume after restoring their chunk.
 - [ ] Verify IOP module placement/order against live loading.
 - [ ] Complete kernel, DMA, timers, interrupts, memory-card, disc, SIF, and related services.
+- [ ] Give each title an isolated Wii save location. Verify new saves, multiple slots, overwrite, full storage, interrupted writes, recovery and a cold restart before importing existing progress. Keep a recoverable last good copy.
 - [ ] Complete Wii-native graphics, audio, storage, and timing paths.
 - [ ] When testing USB startup on hardware, compare [RiftWii’s drive detection deadlines](https://github.com/KakarottoCake/Riftwii/blob/main/docs/USB_SCAN.md). Check absent, slow and ready devices. Bound startup retries separately from reading a large file and report the failed step.
 
@@ -131,6 +148,12 @@ See [research credits](https://github.com/Haisom/PS2-to-Wii-Recomp/wiki/Referenc
 - [ ] Check core graphics, audio, saves, input, and stability.
 - [x] Keep a [per-title compatibility report](https://github.com/Haisom/PS2-to-Wii-Recomp/wiki/Compatibility) with build hashes and observed limits.
 - [ ] Document a reproducible gameplay check with the exact input profile and limitations.
+
+### PS2 save conversion
+
+- [ ] Read a user-owned PS2 memory-card image or exported save without changing it. Match the title, region and revision to the recompiled Wii game. Explain unsupported formats and mismatches before writing anything.
+- [ ] Convert the selected progress into a Wii save the matching recompiled game can load. Preserve slots, settings and progress. Handle title-specific formats and integrity fields through adapters where necessary. Import into a new slot or isolated copy and offer rollback.
+- [ ] Load the imported save on Wii, check known progress and inventory, play forward, save again, power down and reload. Verify the source and existing Wii saves are unchanged. Test corrupt input, interrupted import and wrong-title rejection with synthetic fixtures in CI. Keep real saves private.
 
 ## 6. Performance and graphics — Diagnostic measurements only
 
@@ -157,18 +180,35 @@ The PS2 graphics chip’s quoted 48 GB/s combines framebuffer and texture traffi
 - [ ] Confirm split-disc access across part boundaries on a Wii target and compare data with the authorized source.
 - [ ] Exercise the private recording import with a matching disc and confirm execution reaches the newly compiled IOP or VU entry.
 - [ ] Add optional title adapters only where formats or behavior require them.
-- [ ] When a title needs an external translation or modification pack, study [RiftWii’s optional packs](https://github.com/KakarottoCake/Riftwii). Check version matching, reject incompatible packs and confirm disabling a pack restores the original behavior. Keep source files read-only and game data outside Git.
-- [ ] Publish a compatibility matrix only from repeatable end-to-end results.
+- [ ] Track save import, RiftWii features, cheat coverage and achievements separately for each title, region, revision and tested build. Publish only reproducible results, known gaps and credits. Keep game files, generated code, save data and credentials private.
+
+### RiftWii mod compatibility
+
+**Target full compatibility with RiftWii’s mod features.** Start from [KakarottoCake and contributors’ RiftWii guide](https://github.com/KakarottoCake/Riftwii/blob/v2612-629/docs/GUIDE.md) and [release 2612-629](https://github.com/KakarottoCake/Riftwii/releases/tag/v2612-629). Track changes in later releases. For every documented mod feature, record the upstream version, test pack, observed behavior and result on Wii. Keep unsupported or untested features visible until resolved.
+
+- [ ] **Launch first.** Verify that RiftWii discovers, identifies and launches the generated Wii title from supported media. Confirm its game ID and file layout select the intended packs. If the current homebrew launch format cannot expose the required features, identify the packaging or loader work needed before claiming compatibility.
+- [ ] **Packs and options.** Match Riivolution XML and folder layout, custom pack directories, relative and absolute roots, game and revision filters, file and folder replacements, patch options, defaults, multiple packs, ordering and conflicts. Test SD and USB, missing files and safe rollback. Keep original files read-only.
+- [ ] **Profiles and saves.** Check pack toggles, remembered choices, named Home tiles, pack artwork, shared settings, separate save locations and starting from a copy of an existing save. Switch profiles, cold boot and disable all mods. Confirm the unmodified game and original progress still load.
+- [ ] **Code mods and cheats.** Account for RiftWii’s code builds, Gecko/GCT support, virtual SD images and interactions with cheats. Verify target addresses and code layout for each converted build. Changes to translated PS2 instructions require native recompilation. Report unsupported operations explicitly.
+- [ ] **Verify parity.** Test the same compatible pack through RiftWii and the converter’s integration on real Wii hardware. Compare selected options, loaded assets, behavior and saves. Include large packs and low-memory conditions. Existing packs for a different Wii executable may require a per-title port. Record those gaps separately from loader feature support.
+
+### Per-game cheat tables
+
+- [ ] Establish a stable way to locate each supported value across code loads, new saves, imported saves and restarts. Distinguish PS2 addresses from addresses in the generated Wii build. Reject tables for another revision.
+- [ ] Provide a complete, versioned table for each supported game. Inventory known cheats by release with names, effects, allowed values, dependencies, conflicts, reversibility, save risks, original authors and source permissions. Mark missing or unverified entries explicitly.
+- [ ] Keep cheats off by default. Verify each entry alone and in compatible combinations on a separate save. Test toggling, restoring values, relaunch and interaction with RiftWii profiles. Never claim a table is complete until the documented inventory is tested.
+
+### RetroAchievements
+
+- [ ] After repeatable gameplay and reliable saves, use [Wheels56 and contributors’ RA-WiiFi](https://github.com/Wheels56/RA-WiiFi) as a Wii integration reference. Credit [odelot’s wii-ra-adapter](https://github.com/odelot/wii-ra-adapter) and the [RetroAchievements team’s rcheevos](https://github.com/RetroAchievements/rcheevos). RA-WiiFi currently describes a softcore-only prototype. Confirm the accepted game identity, achievement set, client and submission rules with RetroAchievements for converted titles.
+- [ ] Map the original game state needed by each achievement to the translated runtime. First test offline with synthetic one-frame events, repeated events, reloads and disconnects. Compare [RA-WiiFi’s timing limitations](https://github.com/Wheels56/RA-WiiFi#known-issues). Check that reconnecting cannot duplicate awards or interrupt play.
+- [ ] Verify an eligible unlock end to end on Wii before listing a title as supported. Keep submissions off for cheats, unverified mods and unapproved sessions. Check imported progress against service rules. Keep offline gameplay and saves independent of sign-in. Track hardcore support separately and require explicit service approval.
 
 ## Current blockers
 
 See [the first menu transition](https://github.com/Haisom/PS2-to-Wii-Recomp/wiki/Compatibility#first-menu-transition) and [next actions](https://github.com/Haisom/PS2-to-Wii-Recomp/wiki/Developer-Handoff#resume-here). The native diagnostic responded to scheduled buttons. A gameplay loop and physical controls remain unverified.
 
 ## Comparative research
-
-### Optional achievements after stable gameplay
-
-- [ ] After a repeatable native gameplay loop and reliable saves, evaluate [RA-WiiFi’s timing and connection findings](https://github.com/Wheels56/RA-WiiFi#known-issues). Compare frame-based events against a synthetic one-frame trigger and check for duplicate or missed events during a disconnect. Keep gameplay independent of network access. Confirm service support before proposing an integration.
 
 ### Optional REA research and contributions
 

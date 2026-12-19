@@ -1,6 +1,6 @@
 Some terms refer to [development builds](https://github.com/Haisom/PS2-to-Wii-Recomp/wiki/Experimental-Diagnostics) ahead of the public branch. Use **Ctrl+F** or **Cmd+F** to find an abbreviation, command or report field. The definitions describe how this project uses each term. For current results, see [Compatibility](https://github.com/Haisom/PS2-to-Wii-Recomp/wiki/Compatibility). For the steps to reproduce them, see the [build handoff](https://github.com/Haisom/PS2-to-Wii-Recomp/wiki/Native-Build).
 
-[Progress](#progress) · [Disc and files](#disc-and-files) · [Processors](#processors) · [Building](#building) · [Memory and loading](#memory-and-loading) · [Threads](#threads) · [Graphics](#graphics) · [Reports](#reports) · [Controls](#controls) · [Collaboration](#collaboration)
+[Progress](#progress) · [Disc and files](#disc-and-files) · [Processors](#processors) · [Building](#building) · [Memory and loading](#memory-and-loading) · [Threads](#threads) · [Graphics](#graphics) · [Reports](#reports) · [Controls](#controls) · [Saves and mods](#saves-mods-and-achievements) · [Collaboration](#collaboration)
 
 ## Progress
 
@@ -186,6 +186,19 @@ These are [input profile](https://github.com/Haisom/PS2-to-Wii-Recomp/wiki/Wii-C
 | `requested_mask`, `pad_mask` | The first number identifies the synthetic input before mapping. The second identifies buttons sent to the PS2 pad service, including live input. Their bit positions can differ. |
 | WPAD, `remote_probes` | WPAD is the Wii Remote input interface in libogc. The report shows when its first channel connects or reports a different status. A zero status means connected. |
 | SIO2, `pad_polls` | SIO2 is the PS2 serial interface used for controllers and memory cards. The diagnostic records changes to player one’s poll result. A `null` mask means no device responded. Zero means a connected pad with all buttons released. |
+
+## Saves, mods and achievements
+
+These [roadmap goals](https://github.com/Haisom/PS2-to-Wii-Recomp/wiki/Roadmap#when-to-add-saves-mods-cheats-and-achievements) still require implementation and verification.
+
+| Term | Plain English |
+| --- | --- |
+| Save conversion | Import a player's progress from a PS2 memory card or exported file into the matching recompiled Wii title. Success includes playing forward, saving and reloading after a restart. |
+| RiftWii, Riivolution, XML | [RiftWii](https://github.com/KakarottoCake/Riftwii) is a Wii loader. Riivolution packs use an XML text file to describe which changes apply to a game and where the replacement files live. |
+| Mod profile, Home tile | A mod profile records a selection of packs, choices and save settings. A named tile can start the game with that selection. |
+| Gecko, GCT, cheat table | Gecko codes describe changes for a particular game build. A GCT file contains codes in binary form. A cheat table lists available changes, requirements, effects and risks. |
+| RetroAchievements, RA-WiiFi | [RetroAchievements](https://retroachievements.org/) tracks milestones reached while playing. [RA-WiiFi](https://github.com/Wheels56/RA-WiiFi) is a prototype Wii integration. The processor abbreviation RA in traces means return address. |
+| Softcore, hardcore | Achievement modes with different integrity requirements. Verify eligibility with the service before enabling submissions for a given build or profile. |
 
 ## Collaboration
 
