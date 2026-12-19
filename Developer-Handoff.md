@@ -13,9 +13,11 @@ Build a reusable native PowerPC converter with optional title adapters. Only tra
 
 ## Resume here
 
-[Runs 49–51](https://github.com/Haisom/PS2-to-Wii-Recomp/wiki/Compatibility#timing-native-code-loads) measured file transfers, tested direct calls within a combined block and compared short paths with the previous directory. The smaller directories are optional. All 13 shared pictures in runs 50 and 51 matched. The last host check passed 72 Python tests, 13 C++ checks and the English catalog round trip on the development checkout.
+Runs 54 and 55 matched all 16 shared source pictures and recorded controller polls. The last verified picture showed the publisher card dimming. Run 55 stopped at guest vertical blank 554 after saving the missing VU1 program. Strict translation produced two entries with zero rejections. Private build 56 linked both entries and passed staged file verification. The research checkout passed 98 Python cases, the EE execution pipeline and 20 C++ programs. See [public checks](https://github.com/Haisom/PS2-to-Wii-Recomp/wiki/Contributing#synthetic-verification) for the smaller public suite.
 
-Next, measure repeated code transfers separately from the time spent in graphics and thread scheduling. At 336, dispatch counts varied across runs. Check progress at matching checkpoints and look for a scene change past the publisher card. See [the diagnostics guide](https://github.com/Haisom/PS2-to-Wii-Recomp/wiki/Experimental-Diagnostics#grouping-callers-and-organizing-files). Audio underruns, hardware controls and gameplay remain unresolved.
+[Runs 49–51](https://github.com/Haisom/PS2-to-Wii-Recomp/wiki/Compatibility#timing-native-code-loads) measured file transfers, tested direct calls within a combined block and compared short paths with the previous directory. The smaller directories are optional. All 13 shared pictures in runs 50 and 51 matched. An earlier host check passed 72 Python tests, 13 C++ checks and the English catalog round trip on the development checkout.
+
+Next, test build 56 on the Wii target. Check whether the program runs past the previous stop, preserve the controller schedule and compare all common pictures. Record any new missing translation before changing the workload. Audio underruns, hardware controls and gameplay remain unresolved.
 
 Run 40 produced a **readable memory-card prompt** in source copy 311. Run 39 had scrambled text. Preserve the guest byte order of shared GS memory, even when writing wide pixels and reading narrow texture indices. Preserve raw VIF payloads when forwarding graphics commands. See [compatibility evidence](https://github.com/Haisom/PS2-to-Wii-Recomp/wiki/Compatibility) for the tested build.
 

@@ -26,6 +26,7 @@ See [research credits](https://github.com/Haisom/PS2-to-Wii-Recomp/wiki/Referenc
 - [x] Publish a [versioned source preview](https://github.com/Haisom/PS2-to-Wii-Recomp/releases/tag/v0.1.0-alpha.1) from a revision with passing synthetic checks.
 - [x] Automate public Python, C++20 and converter catalog checks for main-branch pushes and pull requests. [First hosted run](https://github.com/Haisom/PS2-to-Wii-Recomp/actions/runs/50173362683) passed.
 - [x] Require [separate converter and compiled runtime checks](https://github.com/Haisom/PS2-to-Wii-Recomp/wiki/Contributing#synthetic-verification) before merging. [Both passed on main](https://github.com/Haisom/PS2-to-Wii-Recomp/actions/runs/50491113560).
+- [x] Publish a [security policy](https://github.com/Haisom/PS2-to-Wii-Recomp/security/policy), enable private reports, scan C++, Python and GitHub Actions with CodeQL, and check pinned Actions dependencies with [Dependabot](https://github.com/Haisom/PS2-to-Wii-Recomp/blob/main/.github/dependabot.yml).
 - [ ] Document a complete reproducible contributor build from a fresh checkout.
 
 ## 1. Disc and executable intake — Partial
@@ -39,6 +40,8 @@ See [research credits](https://github.com/Haisom/PS2-to-Wii-Recomp/wiki/Referenc
 ## 2. Native code translation — Partial
 
 - [x] [Compile and run synthetic EE and IOP code on the host](https://github.com/Haisom/PS2-to-Wii-Recomp/actions/runs/50492229414) with both branch outcomes checked. Wii execution needs separate verification.
+- [x] Capture a missing VU1 program in a private Wii diagnostic, translate it in strict mode and verify the program table in a new PowerPC build.
+- [ ] Confirm execution of both newly translated vector paths on the Wii target and record the next verified scene or failure.
 - [x] Generate EE C++ for the initial authorized source ELF and three XFF candidates.
 - [x] Link seven Wii PPC overlay chunks containing 153 EE unit entries.
 - [x] Compile 44,373 IOP entries from 11 linked IRXs and check the instruction table against historical captures.

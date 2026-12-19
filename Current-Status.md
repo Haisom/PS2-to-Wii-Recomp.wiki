@@ -12,6 +12,7 @@ No title has passed the gameplay and hardware checks. The project has a native d
 | --- | --- | --- |
 | Public converter | [Main at 16a53b1](https://github.com/Haisom/PS2-to-Wii-Recomp/tree/16a53b1c5e20bf57ad77e88b37355a8686677785) includes the graphics fixes that produced a readable memory-card prompt. | A successful link or a readable prompt cannot establish playability. |
 | Later development builds | Scheduled Down and Cross inputs changed the selection and advanced to the opening publisher card. | These are private Wii-target test results. The corresponding changes may still be under review or local. |
+| Private vector translation | Run 55 captured a missing VU1 program. The compiler generated two entries, including a jump target. Both entries and their linked PowerPC addresses were checked in build 56. | Native execution past the previous stop still needs verification. |
 | Native code loading | Between guest vertical blanks 352 and 368, the [latest placement](https://github.com/Haisom/PS2-to-Wii-Recomp/wiki/Compatibility#opening-graphics-and-code-placement) reduced actual loads from 2,374 to 1,056. | No confirmed frame-rate improvement. |
 | Audio and controls | The development runner submitted audio blocks and detected synthetic presses and releases. | Frequent audio gaps. Physical controllers, aiming and sound fidelity are unverified. |
 
@@ -19,6 +20,6 @@ No title has passed the gameplay and hardware checks. The project has a native d
 
 ## What comes next
 
-Investigate repeated transfers and the cost of processing frames when no new code is loaded. Verify progress beyond the publisher card and continue to stop on unsupported paths. A playable conversion requires a representative gameplay loop, native execution throughout, working controls and repeatable verification.
+Check the new VU1 translation past guest vertical blank 554. Compare scheduled input, shared pictures and the next visible scene. Continue stopping on unsupported paths. A playable conversion requires a representative gameplay loop, native execution throughout, working controls and repeatable verification.
 
 [Test evidence and build identifiers](https://github.com/Haisom/PS2-to-Wii-Recomp/wiki/Compatibility) · [Full roadmap](https://github.com/Haisom/PS2-to-Wii-Recomp/wiki/Roadmap) · [Next engineering tasks](https://github.com/Haisom/PS2-to-Wii-Recomp/wiki/Developer-Handoff#resume-here)

@@ -18,6 +18,9 @@ Imagine reading **“The DOL reached `boot_complete` and copied 100 frames.”**
 | Boot, `boot_complete` | Boot means startup. The marker records the runner reaching its own startup checkpoint. The game may still be loading. |
 | Recognizable picture | A person can identify game content in a capture. Record any missing elements or rendering errors, even if the screen is recognizable. |
 | Gameplay loop, playable | A player can carry out representative actions, see the game respond and continue playing. The project requires native execution and checks of the claimed controls. A menu alone falls short. |
+| Required check | GitHub must see this check pass on an up-to-date pull request before merging. Open the job summary for its scope and reproduction command. |
+| CodeQL | GitHub analyzes source code for potential issues. A finding needs investigation. A clean scan cannot establish correct gameplay. |
+| Dependabot | GitHub checks dependencies for updates and known security issues. This project reviews proposed workflow updates through pull requests. |
 | Verified, unverified, unsupported | Verified means a specific check established the claim. Unverified means evidence is missing. Unsupported means the required path or feature is currently unavailable. |
 | Baseline, regression | A baseline is a recorded point of comparison. A regression is behavior that got worse after a change. Compare equivalent workloads. |
 
