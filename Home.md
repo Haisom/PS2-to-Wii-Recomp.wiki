@@ -1,4 +1,4 @@
-**PS2Wii-Recomp** translates PlayStation 2 code into native Wii PowerPC code. The goal is accurate, playable conversions across titles, with a shared converter and optional game-specific adapters.
+**PS2-to-Wii-Recomp** translates PlayStation 2 code into native Wii PowerPC code. The goal is accurate, playable conversions across titles, with a shared converter and optional game-specific adapters.
 
 **Research preview.** No full game is playable yet. Read the [current status](https://github.com/Haisom/PS2-to-Wii-Recomp/wiki/Current-Status) for the latest verified result and its limits.
 

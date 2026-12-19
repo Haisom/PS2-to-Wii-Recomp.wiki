@@ -30,6 +30,14 @@ The planner keeps the baseline bank widths and offsets. It can move a block or s
 - Run `python -m tools.wii_probe compare-pictures BEFORE AFTER` to compare source pictures across builds. It checks bitmap hashes and compares the first picture separately from the numbered copies. Review changed, missing or additional files, pad transitions and stops. Matching samples cannot establish that every frame or the final video output is correct.
 - Timed builds append cumulative millisecond counters to activity records. Elapsed time starts when the overlay runtime is ready. File time includes opening, checking length, invalidating overlapping banks, reading and closing. Preparation time includes CRC verification, zero fill and cache maintenance. The counters measure time on the Wii target, including any interruptions. Older traces have no timing fields.
 
+### Grouping callers and organizing files
+
+On development builds, use `build-overlays --coalesce-reuses N` with measured profiles from a single-unit plan. The Makefile setting is `PS2WII_COALESCE_REUSES`. Only same-module units with direct calls and sufficient observed reuse qualify. The group requires an exclusive bank. Other occupants must fit elsewhere without raising either recorded cost in any window. The link still verifies all final sizes. The report lists the groups it actually created.
+
+Grouping changes the index and invalidates the old profile for future placement of those combined blocks. Record new profiles before refining the grouped package. Use `compare-pictures BEFORE AFTER --regrouped` only when checking the same executable, inputs and unit inventory. This mode requires recent exports with the inventory fingerprint. Keep `compare-loads` limited to identical grouping.
+
+The `--compact-paths` option on `build-diagnostic` or `build-overlays` puts up to 32 short filenames in each folder. The Makefile setting is `PS2WII_COMPACT_PATHS=1`. The full checksum stays in the index. Stage with a matching probe tool. To isolate the effect of a directory change, compare the DOL and every code file, then check that only path fields differ in the index.
+
 ### Checking a menu with diagnostic inputs
 
 First capture the screen without any test inputs. Confirm its timing and available actions. Use a disposable card with no personal saves. To reproduce a press, add one or more `--press VBLANK BUTTON DURATION` options to `wii_probe stage`. A synthetic example is `--press 258 down 3 --press 262 cross 1`. The first pulse is active at guest vertical blanks 258 through 260. Vertical blank 261 leaves the synthetic buttons released. Copy numbers can lag these counters.
