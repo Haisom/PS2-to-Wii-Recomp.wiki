@@ -44,6 +44,8 @@ Use one or more space-separated paths without embedded spaces. Remove the variab
 
 For private VU captures, build tools/vurecomp with CMake. Run the resulting vurecomp executable with the exported vu1-recordings folder or a dash, a new output folder, optional --vu0-dir followed by the vu0-recordings folder, and --strict-aot. Supply the output folder to Make, never the raw recording folder. Code generation alone is insufficient to verify execution.
 
+Use a runner built with [PR #10](https://github.com/Haisom/PS2-to-Wii-Recomp/pull/10) or later. Earlier builds rejected the literal `.bin` suffix on valid recording names. Check for `vu0_recording_saved` or `vu1_recording_saved` and verify the exported file before compiling it. The normal diagnostic waits after a stop. Press HOME on hardware or allow the isolated host test to reach its time limit. The recording format comes from [ps2-native-recomp](https://github.com/exoteric33/ps2-native-recomp) by Samir Nuri, exoteric33 and contributors.
+
 Diagnostic builds also report completed block reads and references that switch blocks. A return to the caller counts as a reference. For the first 256 distinct blocks, each reuse adds one to the weight of each distinct intervening block. Earlier builds tracked 64 or 128. The trace flags truncation if more blocks are seen. These weights reveal potential conflicts even on hits. The planner combines them with sampled evictions, then tries cheaper placements. Reported weights do not predict the exact number of loads. These counters are sampled while the game thread runs.
 
 ## Reproducing profile-guided grouping

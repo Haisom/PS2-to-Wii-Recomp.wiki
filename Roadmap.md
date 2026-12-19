@@ -2,6 +2,17 @@ This checklist tracks public code and local research. See [current status](https
 
 Use the [plain-English glossary](https://github.com/Haisom/PS2-to-Wii-Recomp/wiki/Glossary) to look up abbreviations, build stages and evidence terms.
 
+## Tracking progress
+
+Each numbered section has a [GitHub milestone](https://github.com/Haisom/PS2-to-Wii-Recomp/milestones). Choose the milestone whose verification criteria best match your change. GitHub counts closed issues and pull requests in its progress bars. Use the checklists here to see which engineering requirements still need evidence.
+
+| Roadmap sections | Related work on GitHub |
+| --- | --- |
+| Contributor workflow and inputs | [0. Collaboration](https://github.com/Haisom/PS2-to-Wii-Recomp/milestone/1) · [1. Disc and executable intake](https://github.com/Haisom/PS2-to-Wii-Recomp/milestone/2) |
+| Translation and execution | [2. Native translation](https://github.com/Haisom/PS2-to-Wii-Recomp/milestone/3) · [3. Wii runtime and loading](https://github.com/Haisom/PS2-to-Wii-Recomp/milestone/4) |
+| Devices and gameplay | [4. Input profiles](https://github.com/Haisom/PS2-to-Wii-Recomp/milestone/5) · [5. First native conversion](https://github.com/Haisom/PS2-to-Wii-Recomp/milestone/6) |
+| Further work | [6. Performance and graphics](https://github.com/Haisom/PS2-to-Wii-Recomp/milestone/7) · [7. Localization](https://github.com/Haisom/PS2-to-Wii-Recomp/milestone/8) · [8. Broader compatibility](https://github.com/Haisom/PS2-to-Wii-Recomp/milestone/9) |
+
 See [research credits](https://github.com/Haisom/PS2-to-Wii-Recomp/wiki/References#comparative-research) for the authors and sources behind the proposed work. Cite original authors and contributors when documenting a design and preserve upstream notices when adapting code.
 
 ## 0. Repository safety and collaboration — Partial
@@ -12,6 +23,7 @@ See [research credits](https://github.com/Haisom/PS2-to-Wii-Recomp/wiki/Referenc
 - [x] Open the software project to experimental contributions before playable conversion.
 - [x] Explain the project’s development process, contributor options and terminology in a [glossary](https://github.com/Haisom/PS2-to-Wii-Recomp/wiki/Glossary).
 - [x] Verify a clean public clone, run synthetic checks and rebuild the Wii diagnostic runtime using private generated inputs.
+- [x] Publish a [versioned source preview](https://github.com/Haisom/PS2-to-Wii-Recomp/releases/tag/v0.1.0-alpha.1) from a revision with passing synthetic checks.
 - [x] Automate public Python, C++20 and converter catalog checks for main-branch pushes and pull requests. [First hosted run](https://github.com/Haisom/PS2-to-Wii-Recomp/actions/runs/50173362683) passed.
 - [ ] Document a complete reproducible contributor build from a fresh checkout.
 
