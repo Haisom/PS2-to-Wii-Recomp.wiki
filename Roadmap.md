@@ -2,6 +2,8 @@ This checklist tracks public code and local research. See [current status](https
 
 Use the [plain-English glossary](https://github.com/Haisom/PS2-to-Wii-Recomp/wiki/Glossary) to look up abbreviations, build stages and evidence terms.
 
+See [research credits](https://github.com/Haisom/PS2-to-Wii-Recomp/wiki/References#comparative-research) for the authors and sources behind the proposed work. Cite original authors and contributors when documenting a design and preserve upstream notices when adapting code.
+
 ## 0. Repository safety and collaboration — Partial
 
 - [x] Keep user images, firmware, extracts, and generated game outputs outside the repository.
@@ -32,6 +34,8 @@ Use the [plain-English glossary](https://github.com/Haisom/PS2-to-Wii-Recomp/wik
 - [x] Check EE translation at 4, 8 and 16 KiB and verify generated direct calls and entry tables.
 - [x] Build and run the 4 KiB translation on the same Wii target and record memory traffic.
 - [ ] Check the cause of differences in disc and dispatch counters across EE translation sizes.
+- [ ] Check calls, jumps and returns across translated units, including delay slots and jumps that discard the return address. Use synthetic loops to verify that jumps keep a constant call depth. See [psxrecomp’s jump tests](https://github.com/marinocg/psxrecomp/blob/develop/tests/unit/control_flow_jump_semantics_test.cpp).
+- [ ] When an indirect call reaches missing code, report the caller address, source register and destination. Use the [psxrecomp discovery pipeline](https://github.com/marinocg/psxrecomp/blob/develop/docs/architecture/pipeline.md#L55-L69) to compare how each pass finds possible callbacks. Require a verified native target before execution.
 - [ ] Cover dynamic EE, IOP, and VU code and report unsupported paths.
 - [ ] Compare translated behavior against repeatable instruction-level traces.
 
@@ -82,11 +86,13 @@ Use the [plain-English glossary](https://github.com/Haisom/PS2-to-Wii-Recomp/wik
 - [ ] Verify IOP module placement/order against live loading.
 - [ ] Complete kernel, DMA, timers, interrupts, memory-card, disc, SIF, and related services.
 - [ ] Complete Wii-native graphics, audio, storage, and timing paths.
+- [ ] When testing USB startup on hardware, compare [RiftWii’s drive detection deadlines](https://github.com/KakarottoCake/Riftwii/blob/main/docs/USB_SCAN.md). Check absent, slow and ready devices. Bound startup retries separately from reading a large file and report the failed step.
 
 ## 4. Wii devices — Prototype only
 
 - [x] Compile per-title controller profiles, bind them to the boot argument and test mapping with synthetic readings.
 - [x] Check Nunchuk and Classic Controller button separation against installed Wii headers at compile time.
+- [ ] During hardware testing, compare [RiftWii’s controller and per-game settings](https://github.com/KakarottoCake/Riftwii). Verify profile selection, disconnect, reconnect and fallback controls with each supported device. Record which combinations work on hardware.
 - [ ] Verify Wii Remote, Nunchuk, Classic Controller, and GameCube profiles in converted gameplay.
 - [ ] Verify Wii Remote IR pointer aiming with the Sensor Bar. Check alignment, sensitivity and what happens when the pointer leaves the screen.
 - [ ] Verify MotionPlus gyro input and per-title mapping.
@@ -119,6 +125,7 @@ The PS2 graphics chip’s quoted 48 GB/s combines framebuffer and texture traffi
 - [x] Document optional flat JSON exchange with community translation services.
 - [x] Test English fallback and new catalogs between CLI invocations. Running commands retain their current messages.
 - [ ] Expand coverage to detailed errors and helper utilities. Verify a real community service round trip.
+- [ ] When adding live language changes, compare [RiftWii’s translation lookup](https://github.com/KakarottoCake/Riftwii/blob/main/wii/core/i18n.cpp#L92-L100). Check placeholders, missing translations and invalid updates. Keep the last valid catalog active if a replacement fails.
 
 ## 8. Broader compatibility — Long-term goal
 
@@ -127,6 +134,7 @@ The PS2 graphics chip’s quoted 48 GB/s combines framebuffer and texture traffi
 - [ ] Confirm split-disc access across part boundaries on a Wii target and compare data with the authorized source.
 - [ ] Exercise the private recording import with a matching disc and confirm execution reaches the newly compiled IOP or VU entry.
 - [ ] Add optional title adapters only where formats or behavior require them.
+- [ ] When a title needs an external translation or modification pack, study [RiftWii’s optional packs](https://github.com/KakarottoCake/Riftwii). Check version matching, reject incompatible packs and confirm disabling a pack restores the original behavior. Keep source files read-only and game data outside Git.
 - [ ] Publish a compatibility matrix only from repeatable end-to-end results.
 
 ## Current blockers
@@ -134,6 +142,10 @@ The PS2 graphics chip’s quoted 48 GB/s combines framebuffer and texture traffi
 See [the first menu transition](https://github.com/Haisom/PS2-to-Wii-Recomp/wiki/Compatibility#first-menu-transition) and [next actions](https://github.com/Haisom/PS2-to-Wii-Recomp/wiki/Developer-Handoff#resume-here). The native diagnostic responded to scheduled buttons. A gameplay loop and physical controls remain unverified.
 
 ## Comparative research
+
+### Optional achievements after stable gameplay
+
+- [ ] After a repeatable native gameplay loop and reliable saves, evaluate [RA-WiiFi’s timing and connection findings](https://github.com/Wheels56/RA-WiiFi#known-issues). Compare frame-based events against a synthetic one-frame trigger and check for duplicate or missed events during a disconnect. Keep gameplay independent of network access. Confirm service support before proposing an integration.
 
 ### Optional REA research and contributions
 
