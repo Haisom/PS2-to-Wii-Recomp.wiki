@@ -36,9 +36,15 @@ Run these commands from the repository root on current main. Use Python 3.10 or 
 | Required check | What it verifies | Run locally |
 | --- | --- | --- |
 | **Disc intake and converter pipeline** | The CLI chooses the PS2 boot file, validates the load plan and extracts an unchanged executable. Invalid inputs leave no workspace. The [EE test](https://github.com/Haisom/PS2-to-Wii-Recomp/pull/12) builds the main PS2 processor translator, recompiles a synthetic boot executable and runs both branch paths, checking 64-bit arithmetic, delay slots and returns. Other cases cover module placement, controller profiles and translation catalogs. | `python -m tools.check --suite converter --cxx g++` |
-| **Compiled IOP code and Wii runtime (host)** | The translator generates C++ for the PS2 input/output processor. The host compiles it and executes both paths of a branch, including delay slots and return. Other programs check code lookup, controller mappings, I/O counters, trace history and vector recording names. | `python -m tools.check --suite runtime --cxx g++` |
+| **Compiled IOP code and Wii runtime (host)** | The host runs C++ generated for the PS2 input/output processor and checks both branch paths, delay slots and return. The job also checks runtime helpers and sends synthetic transfers through the VIF decoder on big-endian PowerPC Linux. | `python -m tools.check --suite runtime --cxx g++` followed by `bash tests/check_powerpc.sh` on Ubuntu |
 
-Run both once with `python -m tools.check --cxx g++`. Substitute `clang++` if needed. The combined command also works on the first source preview. Individual suite selection arrived in [PR #11](https://github.com/Haisom/PS2-to-Wii-Recomp/pull/11).
+Run both host suites once with `python -m tools.check --cxx g++`. Substitute `clang++` if needed. The combined host command also works on the first source preview. Individual suite selection arrived in [PR #11](https://github.com/Haisom/PS2-to-Wii-Recomp/pull/11).
+
+### PowerPC byte-order check
+
+GitHub runs the [PowerPC check](https://github.com/Haisom/PS2-to-Wii-Recomp/pull/17) automatically. Local reproduction on Ubuntu 24.04 uses the packages `g++-powerpc-linux-gnu` and `qemu-user`. Run `bash tests/check_powerpc.sh` from the repository root. The [fixture](https://github.com/Haisom/PS2-to-Wii-Recomp/blob/main/tests/fixtures/dma_vif.cpp) extends [Haisom's DMA example](https://github.com/Haisom/PS2-to-Wii-Recomp/pull/3) and links the production VIF decoder from [Samir Nuri and contributors](https://github.com/exoteric33/ps2-native-recomp).
+
+When diagnosing failures, preserve the original PS2 bytes across transfers. Decode scalar fields once, at the point of use. The test checks signed and unsigned packed values, split commands, vector uploads and the bytes reaching the graphics interface. QEMU runs the synthetic PowerPC Linux program. The Wii executable has no dependency on QEMU. This test does not execute an entire DMA chain or the Wii graphics hardware.
 
 ### Investigating a failure
 

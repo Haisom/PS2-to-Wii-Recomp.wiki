@@ -119,6 +119,8 @@ The usual path is **disc image → boot file and modules → translated C++ → 
 | --- | --- |
 | GS, GPU, GX | The Graphics Synthesizer is the PS2 graphics processor. GPU is the general term. GX is the Nintendo graphics interface available to Wii software. |
 | VIF, `DIRECT`, `MPG` | The Vector Interface handles a command stream. `DIRECT` sends data toward the graphics system. `MPG` uploads a vector microprogram. |
+| `UNPACK` | A VIF command that expands packed values into vector memory. For example, four signed bytes can become four signed 32-bit values. |
+| QEMU user mode | The [PowerPC test](https://github.com/Haisom/PS2-to-Wii-Recomp/wiki/Contributing#powerpc-byte-order-check) uses [QEMU](https://www.qemu.org/docs/master/user/main.html) on GitHub to run a synthetic big-endian Linux program. It is separate from game conversion and Wii execution. |
 | GIF, `XGKICK` | The Graphics Interface passes packets to the GS. A VU1 program can use `XGKICK` to send a packet. In these traces GIF refers to hardware. |
 | `FINISH` | A GS command asking for a completion signal. A write, an interrupt and the game’s response are three separate events. |
 | Draw, primitive, sprite | A draw asks the renderer to paint a shape. A primitive is a basic shape such as a triangle. A PS2 sprite is a rectangle that can have a texture. |
