@@ -25,7 +25,7 @@ Run 41 found a disconnected Remote during both scheduled presses. Run 42 extende
 
 ## Earlier investigations
 
-[Synthetic checks](https://github.com/Haisom/PS2-to-Wii-Recomp/actions/workflows/synthetic.yml) run automatically on pushes to main and on pull requests. Use `python -m tools.check --cxx clang++` for one local summary. Keep all title diagnostics private.
+[PS2-to-Wii verification](https://github.com/Haisom/PS2-to-Wii-Recomp/actions/workflows/synthetic.yml) requires both the converter and compiled runtime checks on main. The [contributor guide](https://github.com/Haisom/PS2-to-Wii-Recomp/wiki/Contributing#synthetic-verification) explains how to rerun either job. Keep title diagnostics private.
 
 The public preview at `fd678a4` passed all 25 Python tests, the C++ profile test and catalog validation from a clean checkout. The Wii runtime built there using private translated objects and a grouping plan. Its 300-second run reached 135 guest vertical blanks and 132 framebuffer copies. No recognizable game picture was captured. The runner passed the 16-mask cross-object vector check. Keep checking other vector operations and compiler versions.
 

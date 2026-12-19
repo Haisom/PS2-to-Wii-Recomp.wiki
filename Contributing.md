@@ -17,9 +17,7 @@ The [glossary](https://github.com/Haisom/PS2-to-Wii-Recomp/wiki/Glossary) explai
 
 ## Changes and checks
 
-Run `python -m tools.check --cxx g++` to run the same synthetic checks as GitHub Actions. Substitute `clang++` for GCC if needed. The command runs the Python suite, builds and executes the standalone C++20 tests with assertions enabled, and checks an English catalog round trip. It prints a short summary on success and the failed command's output on error. No Wii SDK or game files are needed. Keep all private tests and their outputs off GitHub.
-
-Run `python -m unittest discover -s tests -v` from the repository root with Python 3.10 or newer. These tests use synthetic data. You can work on the parser, placement logic, probe validation or interface translations without supplying a game. See [the build handoff](https://github.com/Haisom/PS2-to-Wii-Recomp/wiki/Native-Build) for native diagnostics.
+For pull requests, run the [synthetic checks](#synthetic-verification) that cover your change. Report what passed and what you could not verify. See [the build handoff](https://github.com/Haisom/PS2-to-Wii-Recomp/wiki/Native-Build) for native diagnostics.
 
 For a Wii-side report, include the toolchain versions, the step that failed, the last diagnostic counters and a minimal reproduction. Keep raw logs, traces, memory snapshots, media, generated code, exact disc data and personal paths on your own computer. Review attachments before posting.
 
@@ -29,17 +27,24 @@ By submitting a contribution, you agree that your original project changes may b
 
 ## Synthetic verification
 
-`python -m tools.check --cxx clang++` runs all public checks and prints a short summary. Use `g++` to match the [GitHub Actions workflow](https://github.com/Haisom/PS2-to-Wii-Recomp/blob/main/.github/workflows/synthetic.yml). Set the temporary directory outside the checkout. The hosted job has no game inputs and cannot verify a native title run.
+[PS2-to-Wii verification](https://github.com/Haisom/PS2-to-Wii-Recomp/actions/workflows/synthetic.yml) runs two independent checks on pull requests and pushes to main. Both must pass before merging. Open the failed job to see the test name and error output.
 
-Run synthetic checks with `python -m unittest discover -s tests -v`. Compile `tests/overlay_profile.cpp` with a C++20 host compiler and `-I wii-runner/include` to a private scratch directory. Its six references should yield four reads and pair counts of 1, 2 and 2. No disc is needed.
+Run these commands from the repository root on current main. Use Python 3.10 or newer and a temporary directory outside the checkout. Only the second check needs a C++20 compiler. Both use synthetic data and work without a disc or Wii SDK.
 
-Compile and run `tests/overlay_lookup.cpp` the same way with assertions enabled. It checks duplicate entries, colliding indices, missing units and reuse of a unit number in another module.
+| Required check | What it verifies | Run locally |
+| --- | --- | --- |
+| **Disc intake and converter pipeline** | The CLI chooses the PS2 boot file, validates the load plan and extracts an unchanged executable. Bad inputs leave no workspace. Other cases cover module relocation, placement, unsupported instructions, controller profiles, diagnostics and translation catalogs. | `python -m tools.check --suite converter` |
+| **Compiled IOP code and Wii runtime (host)** | The translator generates C++ for the PS2 input/output processor. The host compiles it and executes both paths of a branch, including delay slots and return. Other programs check code lookup, controller mappings, I/O counters, trace history and vector recording names. | `python -m tools.check --suite runtime --cxx g++` |
 
-Use the same command with `tests/activity.cpp` to check partial reads, zero-length requests and cumulative byte counts beyond 4 GiB.
+Run both once with `python -m tools.check --cxx g++`. Substitute `clang++` if needed. The combined command also works on the first source preview. Individual suite selection arrived in [PR #11](https://github.com/Haisom/PS2-to-Wii-Recomp/pull/11).
 
-`tests/trace_history.cpp` exercises chronological order, checkpoint retention, line length and repeated wraparound with a small ring.
+### Investigating a failure
 
-Compile `tests/controls.cpp` with `-I wii-input/include`. Its synthetic calibration packet matches `tests/test_input_profile.py`. The [input guide](https://github.com/Haisom/PS2-to-Wii-Recomp/wiki/Wii-Controls) covers profile settings and limits. Compare runs with matching controller profile hashes.
+- For a Python failure, use the name printed in the log to isolate the case. For example, run `python -m unittest discover -s tests -p test_disc_intake.py -v` for disc intake.
+- For a C++ failure, look for the last `Compile and run` line. The runtime command generates the IOP source, links the test and enables assertions. The [IOP harness](https://github.com/Haisom/PS2-to-Wii-Recomp/blob/main/tests/iop_execution.cpp) uses runtime declarations from Samir Nuri and the [ps2-native-recomp contributors](https://github.com/exoteric33/ps2-native-recomp).
+- For profile mismatches, compare the synthetic calibration packets in `tests/controls.cpp` and `tests/test_input_profile.py`. The [input guide](https://github.com/Haisom/PS2-to-Wii-Recomp/wiki/Wii-Controls) covers profile settings and limits.
+
+Passing these checks establishes behavior on the development computer. Build orchestration cases use stand-ins for the Wii toolchain. Native Wii execution, gameplay, physical controls and performance each need separate evidence.
 
 ## Maintaining this wiki
 

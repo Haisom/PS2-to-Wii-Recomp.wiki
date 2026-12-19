@@ -25,6 +25,7 @@ See [research credits](https://github.com/Haisom/PS2-to-Wii-Recomp/wiki/Referenc
 - [x] Verify a clean public clone, run synthetic checks and rebuild the Wii diagnostic runtime using private generated inputs.
 - [x] Publish a [versioned source preview](https://github.com/Haisom/PS2-to-Wii-Recomp/releases/tag/v0.1.0-alpha.1) from a revision with passing synthetic checks.
 - [x] Automate public Python, C++20 and converter catalog checks for main-branch pushes and pull requests. [First hosted run](https://github.com/Haisom/PS2-to-Wii-Recomp/actions/runs/50173362683) passed.
+- [x] Require [separate converter and compiled runtime checks](https://github.com/Haisom/PS2-to-Wii-Recomp/wiki/Contributing#synthetic-verification) before merging. [Both passed on main](https://github.com/Haisom/PS2-to-Wii-Recomp/actions/runs/50491113560).
 - [ ] Document a complete reproducible contributor build from a fresh checkout.
 
 ## 1. Disc and executable intake — Partial
