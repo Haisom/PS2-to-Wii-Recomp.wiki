@@ -23,6 +23,7 @@ These features are planned. Keep the unmodified native game playable offline. Ea
 | --- | --- | --- |
 | The converter can identify the exact release | [Record identity and file layout](#game-identity) | Save importers, mods and cheat tables must select the right revision. |
 | The game can write and reload a fresh Wii save | [Import PS2 progress](#ps2-save-conversion) | A working save gives us a reference and a recovery path. |
+| The native game launches reliably from a stable SD or USB location | [Add a Wii Menu forwarder channel and loader cover art](#wii-menu-forwarder-channels-and-loader-cover-art) | A channel needs a dependable launch target. Artwork and save import can progress independently. |
 | Native gameplay, storage and the launch format are repeatable | [Verify full RiftWii mod compatibility](#riftwii-mod-compatibility) | Compare each pack against a clean launch with separate saves. |
 | Game state can be read consistently across loads and restarts | [Build complete cheat tables](#per-game-cheat-tables) and [test RetroAchievements](#retroachievements) | Both need reliable state locations. Test achievements without cheats. Neither feature has to wait for the other to be complete. |
 
@@ -154,6 +155,16 @@ These features are planned. Keep the unmodified native game playable offline. Ea
 - [ ] Read a user-owned PS2 memory-card image or exported save without changing it. Match the title, region and revision to the recompiled Wii game. Explain unsupported formats and mismatches before writing anything.
 - [ ] Convert the selected progress into a Wii save the matching recompiled game can load. Preserve slots, settings and progress. Handle title-specific formats and integrity fields through adapters where necessary. Import into a new slot or isolated copy and offer rollback.
 - [ ] Load the imported save on Wii, check known progress and inventory, play forward, save again, power down and reload. Verify the source and existing Wii saves are unchanged. Test corrupt input, interrupted import and wrong-title rejection with synthetic fixtures in CI. Keep real saves private.
+
+### Wii Menu forwarder channels and loader cover art
+
+Offer an optional **forwarder channel** for each recompiled game once its title identity, launch path and storage layout are stable. The channel starts the matching native Wii executable on SD or USB. The player can still launch the game directly. See [the FCE Ultra GX contributors’ explanation of a forwarder](https://github.com/dborth/fceugx/blob/master/README.md#about-the-forwarder-channel).
+
+- [ ] **Wii Menu icon.** Show a per-game animated channel icon (`icon.bin`) in the Wii Menu grid. Verify the title, legibility and animation loop at thumbnail size.
+- [ ] **Channel banner and sound.** When the player selects the channel, show a larger animated banner (`banner.bin`) and play a short game music cue or sound effect (`sound.bin`). Preview the animation and audio together. Test repeat selection, mute, missing audio, localized names, 4:3 and 16:9. See [WiiBrew’s banner format reference](https://wiibrew.org/wiki/Opening.bnr).
+- [ ] **Loader cover art.** Export a separate cover for compatible loaders, including [RiftWii](#riftwii-mod-compatibility). Check naming, dimensions, title matching and display in each supported view. Use original fallback artwork and a silent preview when local media is unavailable. Keep user-supplied or game-derived artwork, music and effects private.
+- [ ] **Optional WAD packaging.** Offer a [WAD](https://wiibrew.org/wiki/WAD_files) containing the forwarder and channel presentation. Keep the recompiled game on external storage. Check channel ID collisions, missing or wrong media, executable updates and removal without changing saves or other channels.
+- [ ] **Release checks.** Validate the package, artwork, animation and audio with synthetic fixtures. Reject malformed resources and preview in an isolated Wii Menu environment before hardware testing. A [bad banner can prevent Wii Menu startup](https://wii.hacks.guide/bricks). Require a recovery plan for hardware tests. Verify boot, selection, launch, return and removal on a real Wii before marking channel support complete.
 
 ## 6. Performance and graphics — Diagnostic measurements only
 

@@ -195,7 +195,9 @@ These [roadmap goals](https://github.com/Haisom/PS2-to-Wii-Recomp/wiki/Roadmap#w
 | --- | --- |
 | Save conversion | Import a player's progress from a PS2 memory card or exported file into the matching recompiled Wii title. Success includes playing forward, saving and reloading after a restart. |
 | RiftWii, Riivolution, XML | [RiftWii](https://github.com/KakarottoCake/Riftwii) is a Wii loader. Riivolution packs use an XML text file to describe which changes apply to a game and where the replacement files live. |
-| Mod profile, Home tile | A mod profile records a selection of packs, choices and save settings. A named tile can start the game with that selection. |
+| Mod profile, Home tile | A mod profile records a selection of packs, choices and save settings. A named tile inside RiftWii can start the game with that selection. |
+| Forwarder channel, WAD | A forwarder is a Wii Menu shortcut that launches a program from SD or USB. A WAD is a package that can contain an installable channel. The [planned forwarder](https://github.com/Haisom/PS2-to-Wii-Recomp/wiki/Roadmap#wii-menu-forwarder-channels-and-loader-cover-art) leaves the game on external storage. |
+| Channel icon, banner, banner sound, cover art | The icon is the small animated Wii Menu tile. The banner is the larger animation shown when selected, with a short audio cue. A loader can display separate cover art in its game library. |
 | Gecko, GCT, cheat table | Gecko codes describe changes for a particular game build. A GCT file contains codes in binary form. A cheat table lists available changes, requirements, effects and risks. |
 | RetroAchievements, RA-WiiFi | [RetroAchievements](https://retroachievements.org/) tracks milestones reached while playing. [RA-WiiFi](https://github.com/Wheels56/RA-WiiFi) is a prototype Wii integration. The processor abbreviation RA in traces means return address. |
 | Softcore, hardcore | Achievement modes with different integrity requirements. Verify eligibility with the service before enabling submissions for a given build or profile. |
