@@ -38,6 +38,7 @@ See [research credits](https://github.com/Haisom/PS2-to-Wii-Recomp/wiki/Referenc
 
 ## 2. Native code translation — Partial
 
+- [x] [Compile and run synthetic EE and IOP code on the host](https://github.com/Haisom/PS2-to-Wii-Recomp/actions/runs/50492229414) with both branch outcomes checked. Wii execution needs separate verification.
 - [x] Generate EE C++ for the initial authorized source ELF and three XFF candidates.
 - [x] Link seven Wii PPC overlay chunks containing 153 EE unit entries.
 - [x] Compile 44,373 IOP entries from 11 linked IRXs and check the instruction table against historical captures.
