@@ -68,7 +68,9 @@ Use the [plain-English glossary](https://github.com/Haisom/PS2-to-Wii-Recomp/wik
 - [x] Add a delayed start for reuse profiling and check that earlier references consume no recording slots in a synthetic test.
 - [x] Compare two placements using an opening profile. The [matched comparison](https://github.com/Haisom/PS2-to-Wii-Recomp/wiki/Compatibility#code-placement-during-the-opening) ends at vertical blank 320. The profile was truncated.
 - [x] Record an untruncated profile during the opening. Run 46 tracked 344 distinct blocks.
-- [ ] Reduce the 2,374 code loads measured between guest vertical blanks 352 and 368, then verify the next scene.
+- [x] Compare the page-based renderer against the previous Wii build. All 11 sampled source pictures matched in [runs 46 and 47](https://github.com/Haisom/PS2-to-Wii-Recomp/wiki/Compatibility#opening-graphics-and-code-placement).
+- [x] Reduce reloads between guest vertical blanks 352 and 368. [Run 48](https://github.com/Haisom/PS2-to-Wii-Recomp/wiki/Compatibility#opening-graphics-and-code-placement) measured 1,056 loads, down from 2,374.
+- [ ] Measure time spent reading and preparing code on the Wii target and verify the next scene after the publisher card.
 - [x] Compare the optimized Wii framebuffer converter against the original output bytes on synthetic and private source frames on the host.
 - [ ] Measure the cost of display conversion on the Wii target and verify video output on hardware.
 - [x] Check cached native unit lookup across modules and colliding indices. Exercise it in a 43-bank Wii-target run.

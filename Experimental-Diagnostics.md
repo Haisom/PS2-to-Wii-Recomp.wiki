@@ -20,6 +20,16 @@ When startup consumes most of the profiling slots, build with `PS2WII_REUSE_PROF
 
 Check `overlay_profile_from`, `overlay_profile_truncated`, `reuse_error` and the number of collected pairs. The delayed profile counts references and reads from its start. The activity samples still cover the entire run. When linking with a delayed profile the planner ignores sparse load and eviction samples because they may precede the requested start. Supply the earlier startup profile as well to preserve evidence from both phases. Require matching unit membership, then compare two placements with the same diagnostic settings.
 
+### Refining an existing placement
+
+Use the same baseline `--profile` arguments and add a separate `--refine-profile` for each later observation when calling `build-overlays`. The Makefile equivalents are `PS2WII_OVERLAY_PROFILES` and `PS2WII_REFINE_PROFILES`. This option needs prior linked sizes and measured pairs in each profile. All inputs must use the same unit grouping.
+
+The planner keeps the baseline bank widths and offsets. It can move a block or swap two blocks that fit. It rejects any change that raises either the conflict count or the size-weighted cost for any supplied window. Review `refinement_windows` in the build report. A lower score needs a Wii-target check before it counts as fewer reads.
+
+- Run `python -m tools.wii_probe compare-loads BEFORE AFTER` on two private exports. Keep the boot inputs, executable and unit grouping fixed. The command checks each shared checkpoint for matching dispatch and disc activity. Inspect mismatches before attributing later differences to placement.
+- Run `python -m tools.wii_probe compare-pictures BEFORE AFTER` to compare source pictures across builds. It checks bitmap hashes and compares the first picture separately from the numbered copies. Review changed, missing or additional files, pad transitions and stops. Matching samples cannot establish that every frame or the final video output is correct.
+- Timed builds append cumulative millisecond counters to activity records. Elapsed time starts when the overlay runtime is ready. File time includes opening, checking length, invalidating overlapping banks, reading and closing. Preparation time includes CRC verification, zero fill and cache maintenance. The counters measure time on the Wii target, including any interruptions. Older traces have no timing fields.
+
 ### Checking a menu with diagnostic inputs
 
 First capture the screen without any test inputs. Confirm its timing and available actions. Use a disposable card with no personal saves. To reproduce a press, add one or more `--press VBLANK BUTTON DURATION` options to `wii_probe stage`. A synthetic example is `--press 258 down 3 --press 262 cross 1`. The first pulse is active at guest vertical blanks 258 through 260. Vertical blank 261 leaves the synthetic buttons released. Copy numbers can lag these counters.

@@ -191,4 +191,23 @@ The 384-slot profiler recorded 344 distinct blocks and 53,230 nonzero pairs with
 
 Between guest vertical blanks 352 and 368 the runner loaded 2,374 blocks totaling 340,617,940 bytes. Disc reads rose from 343 to 365 without a short read. The audio queue submitted 294,400 stereo frames but also requested 56,227,584 frames of silence during underruns. The profiler, sampling interval and timer differ from run 45. Do not use these two runs as a speed comparison.
 
-A later build added page-based display reads and constant-color sprite fills. The host synthetic comparison matched the generic sprite path on a test memory layout. The strict build linked and the host verified all 606 overlay files and callable entries. DOL SHA-256 `7a047d78a1aa5a01b79b66551fae2f03cdc616e6871a2cd9ea4153aa85a7ea1f`, index `8aeacf510d69bd3172e5c13c65a95196b6d1aaa6b8d6c8452affa1fbfc315d7e`. Wii rendering and performance remain unverified for this change.
+A later build added page-based display reads and constant-color sprite fills. The host synthetic comparison matched the generic sprite path on a test memory layout. The strict build linked and the host verified all 606 overlay files and callable entries. DOL SHA-256 `7a047d78a1aa5a01b79b66551fae2f03cdc616e6871a2cd9ea4153aa85a7ea1f`, index `8aeacf510d69bd3172e5c13c65a95196b6d1aaa6b8d6c8452affa1fbfc315d7e`.
+
+### Opening graphics and code placement
+
+Run 47 used the new renderer with the same 1,650-second limit and input schedule as run 46. It recorded the same four button transitions, passed the vector check, and reached guest vertical blank 398 with 395 framebuffer copies. The first source image and all ten sampled follow-ups matched run 46 byte for byte, including the opening publisher card at copy 366. The runs had matching dispatch and disc counts through 320. Dispatch counts first differed at 336. Audio still had gaps. Neither a frame-rate gain nor complete graphics accuracy has been established.
+
+The next build used profiles 28 and 44 as the baseline and refined the placement with run 46. The host verified the same executable, 606 code blocks and 206 banks within 17 MiB. It moved 105 blocks without changing their sizes. The three estimated conflict weights changed from 0, 71 and 6,514 to 0, 70 and 2,717. On the separate run 47 profile, the weight fell from 10,272 to 4,189.
+
+Run 48 kept the DOL, disc, inputs, picture interval, profiling start, and 1,650-second limit from run 47. The revised index SHA-256 was `37c3e24cc2f948b0b21d3d829da0b5a4944635e9da232cd9f2500ac395e829bb`. All 24 common checkpoints through guest vertical blank 384 matched on dispatch totals and disc activity, with no short reads.
+
+| Native code traffic | Run 47 | Run 48 | Reduction |
+| --- | ---: | ---: | ---: |
+| Loads between guest vertical blanks 352 and 368 | 2,374 | 1,056 | 55.5% |
+| Bytes read in that interval | 340,617,940 | 145,177,232 | 57.4% |
+| Cumulative loads through 384 | 7,894 | 3,686 | 53.3% |
+| Cumulative bytes through 384 | 1,115,940,244 | 504,731,388 | 54.8% |
+
+No common checkpoint recorded more code bytes or loads. All 11 shared source pictures matched byte for byte. Run 48 reached guest vertical blank 410 with 407 copies, up from 398 and 395 respectively. The additional picture at copy 399 still showed the opening publisher card. The scheduled pad transitions and vector check passed, with no explicit stop. The recorder tracked 344 blocks without truncation. Audio submitted 322,560 stereo frames and requested 61,071,872 frames of silence during underruns. These are diagnostic results in Dolphin. They do not establish a stable speedup or playable conversion.
+
+A separate development build requests whole code blocks and records transfer and preparation times separately. DOL SHA-256 `8ec387239003625580637dbd79ee1cbf968e92d4cd0c3884270d2d47cc182b97`, index `725dd4e60c0fb5ff022c09c5bfdf9348a235edf4ac5ae36890faf80634495b9e`. Host checks verified all files and the same block addresses and lengths as run 48. The compiler repeated a warning about returning vectors by reference. The vector check needs to pass on this build as well. Wii-target behavior is pending.
