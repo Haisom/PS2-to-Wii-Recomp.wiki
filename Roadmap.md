@@ -29,6 +29,12 @@ See [research credits](https://github.com/Haisom/PS2-to-Wii-Recomp/wiki/Referenc
 - [x] Publish a [security policy](https://github.com/Haisom/PS2-to-Wii-Recomp/security/policy), enable private reports, scan C++, Python and GitHub Actions with CodeQL, and check pinned Actions dependencies with [Dependabot](https://github.com/Haisom/PS2-to-Wii-Recomp/blob/main/.github/dependabot.yml).
 - [ ] Document a complete reproducible contributor build from a fresh checkout.
 
+### AI agent repository map (deferred)
+
+- [ ] Revisit the map once the converter has a reproducible build and the core directories, entry points and test commands have stayed consistent across successive releases. Until then, use the [developer handoff](https://github.com/Haisom/PS2-to-Wii-Recomp/wiki/Developer-Handoff), source search and existing tests.
+- [ ] At that point, trial a short, optional index linking each topic to its source files, key functions and tests. Compare it with targeted searches on unfamiliar tasks. Measure time, tokens and correctness. Adopt it only if it helps contributors and their agents enough to justify maintenance.
+- [ ] If adopted, check references in the existing GitHub Actions workflow and link the index from `AI_CONTEXT.md`. Keep private inputs and generated game data out of the index.
+
 ## 1. Disc and executable intake — Partial
 
 - [x] Inspect selected raw-sector ISO-9660 images and resolve SYSTEM.CNF BOOT/BOOT2.
