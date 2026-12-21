@@ -55,6 +55,12 @@ These features are planned. Keep the unmodified native game playable offline. Ea
 - [x] Publish a [security policy](https://github.com/Haisom/PS2-to-Wii-Recomp/security/policy), enable private reports, scan C++, Python and GitHub Actions with CodeQL, and check pinned Actions dependencies with [Dependabot](https://github.com/Haisom/PS2-to-Wii-Recomp/blob/main/.github/dependabot.yml).
 - [ ] Document a complete reproducible contributor build from a fresh checkout.
 
+### CodeRabbit review pilot (deferred)
+
+- [ ] Once contributor pull requests arrive regularly and maintainers can evaluate the feedback, try [CodeRabbit](https://docs.coderabbit.ai/management/plans) on three public, ready-for-review code changes. Confirm free open-source access and current automatic review limits first.
+- [ ] Follow [KakarottoCake and the RiftWii contributors’ review configuration](https://github.com/KakarottoCake/Riftwii/blob/main/.coderabbit.yaml) as a reference. Skip drafts and keep reviews advisory. Limit access to this public repository and keep game files, generated game code and private traces local.
+- [ ] Focus reviews on byte order, memory bounds, translation errors and missing regression tests. Record confirmed findings, false positives and reviewer time. Keep the integration only if it helps maintainers. Retain both required CI checks and human merge decisions.
+
 ### AI agent repository map (deferred)
 
 - [ ] Revisit the map once the converter has a reproducible build and the core directories, entry points and test commands have stayed consistent across successive releases. Until then, use the [developer handoff](https://github.com/Haisom/PS2-to-Wii-Recomp/wiki/Developer-Handoff), source search and existing tests.
